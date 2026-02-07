@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Universe Production | Premium apparel manufacturing with precision engineering.">
+    <meta name="theme-color" content="#ffffff">
+    
+    <title>Universe Production | Premium Apparel Manufacturing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+            touch-action: pan-y;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #000;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .animate-bounce-custom {
+            animation: bounce 2s infinite;
+        }
+
+        .animate-marquee {
+            animation: marquee 40s linear infinite;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Smooth transitions */
+        .transition-smooth {
+            transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        .transition-smooth-lg {
+            transition: all 0.6s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Hero video */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Scroll-based transform */
+        .scroll-transform {
+            transform-origin: center;
+        }
+
+        /* Premium cursor */
+        @supports (cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="2" fill="%23000"/></svg>') 16 16, auto) {
+            html {
+                cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="2" fill="%23000"/></svg>') 16 16, auto;
+            }
+        }
+
+        /* Product card hover */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+            transition: transform 0.6s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        /* Detail panel animation */
+        .detail-panel {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        .detail-panel.active {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        /* Process step button */
+        .step-button {
+            transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        .step-button.active {
+            background-color: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .step-button.active .step-description {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .step-description {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+
+        .mobile-menu.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        /* Loading animation */
+        .loading-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #000, transparent);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        /* Intersection Observer */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.33, 0.66, 0.66, 1);
+        }
+
+        .fade-in-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero parallax effect */
+        .hero-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Typography */
+        .text-display-lg {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            line-height: 1.1;
+            font-weight: 500;
+        }
+
+        .text-display-md {
+            font-size: clamp(2rem, 6vw, 3rem);
+            line-height: 1.15;
+            font-weight: 500;
+        }
+
+        .text-heading-lg {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            line-height: 1.3;
+            font-weight: 500;
+        }
+
+        .text-body-lg {
+            font-size: clamp(1rem, 2vw, 1.125rem);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Responsive container */
+        .container-max {
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        /* Section padding */
+        .section-py {
+            padding-top: clamp(4rem, 10vw, 10rem);
+            padding-bottom: clamp(4rem, 10vw, 10rem);
+        }
+
+        .section-px {
+            padding-left: clamp(1.5rem, 5vw, 3rem);
+            padding-right: clamp(1.5rem, 5vw, 3rem);
+        }
+    </style>
+</head>
+<body class="bg-white text-black">
+    <!-- Hero Section -->
+    <section class="relative w-full h-screen overflow-hidden bg-black flex items-center justify-center">
+        <!-- Background video/gradient -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-neutral-800 to-white"></div>
+            <video autoplay muted loop playsinline class="hero-video opacity-40">
+                <source src="https://videos.pexels.com/video-files/2609950/2609950-hd_1920_1080_30fps.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <!-- Label -->
+            <p class="text-white/60 text-sm tracking-widest uppercase mb-6 animate-fade-in" style="animation-delay: 0.2s">
+                Precision Engineered
+            </p>
+
+            <!-- Headline -->
+            <h1 class="text-display-lg text-white leading-tight mb-8 tracking-tight animate-slide-up" style="animation-delay: 0.3s">
+                Universe<br>Production
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-xl md:text-2xl text-white/80 mb-8 max-w-2xl mx-auto font-light leading-relaxed animate-slide-up" style="animation-delay: 0.5s">
+                Where precision meets craft. Premium apparel production for brands that demand excellence.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="animate-fade-in" style="animation-delay: 0.8s">
+                <a href="#products" class="inline-block px-8 py-3 border border-white text-white text-sm tracking-wider uppercase transition-smooth hover:bg-white hover:text-black hover:scale-105 active:scale-95">
+                    Explore Our Work
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce-custom">
+            <div class="flex flex-col items-center gap-2 text-white/40 text-xs tracking-widest uppercase">
+                <span>Scroll</span>
+                <svg class="w-4 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-20"></div>
+    </section>
+
+    <!-- Product Showcase Section -->
+    <section id="products" class="w-full bg-white section-py section-px">
+        <div class="container-max">
+            <!-- Header -->
+            <div class="mb-24 fade-in-on-scroll">
+                <p class="text-sm tracking-widest uppercase text-black/40 mb-4">Our Portfolio</p>
+                <h2 class="text-display-md text-black mb-6 leading-tight">Crafted for Excellence</h2>
+                <div class="h-px bg-gradient-to-r from-black via-black to-transparent opacity-20 w-32"></div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-20">
+                <!-- Product 1 -->
+                <div class="product-card fade-in-on-scroll">
+                    <div class="relative h-96 md:h-[500px] rounded-lg overflow-hidden bg-black/5 border border-black/10">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80" alt="Heritage Collection" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 transition-smooth hover:opacity-100"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white">
+                            <p class="text-xs tracking-widest uppercase text-white/60 mb-2">Premium Basics</p>
+                            <h3 class="text-2xl md:text-3xl font-light">Heritage Collection</h3>
+                        </div>
+                    </div>
+                    <div class="detail-panel glass">
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Materials</p>
+                                    <p class="text-sm font-light text-black/80">Finest cotton, organic blends</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Process</p>
+                                    <p class="text-sm font-light text-black/80">Hand-cut, precision stitching</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Finish</p>
+                                    <p class="text-sm font-light text-black/80">Mercerized, soft finish</p>
+                                </div>
+                            </div>
+                            <button class="w-full pt-6 border-t border-black/10 flex items-center justify-between group transition-smooth hover:translate-x-1">
+                                <span class="text-sm tracking-widest uppercase font-medium">View Details</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card fade-in-on-scroll" style="animation-delay: 0.1s">
+                    <div class="relative h-96 md:h-[500px] rounded-lg overflow-hidden bg-black/5 border border-black/10">
+                        <img src="https://images.unsplash.com/photo-1556216174305-0c45cf9ade4f?w=800&q=80" alt="Technical Innovation" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 transition-smooth hover:opacity-100"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white">
+                            <p class="text-xs tracking-widest uppercase text-white/60 mb-2">Performance Wear</p>
+                            <h3 class="text-2xl md:text-3xl font-light">Technical Innovation</h3>
+                        </div>
+                    </div>
+                    <div class="detail-panel glass">
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Materials</p>
+                                    <p class="text-sm font-light text-black/80">Advanced synthetic blend</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Process</p>
+                                    <p class="text-sm font-light text-black/80">CNC-optimized construction</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Finish</p>
+                                    <p class="text-sm font-light text-black/80">Water-resistant coating</p>
+                                </div>
+                            </div>
+                            <button class="w-full pt-6 border-t border-black/10 flex items-center justify-between group transition-smooth hover:translate-x-1">
+                                <span class="text-sm tracking-widest uppercase font-medium">View Details</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card fade-in-on-scroll" style="animation-delay: 0.2s">
+                    <div class="relative h-96 md:h-[500px] rounded-lg overflow-hidden bg-black/5 border border-black/10">
+                        <img src="https://images.unsplash.com/photo-1488162528620-7cb47c3a2140?w=800&q=80" alt="Artisan Series" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 transition-smooth hover:opacity-100"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white">
+                            <p class="text-xs tracking-widest uppercase text-white/60 mb-2">Limited Edition</p>
+                            <h3 class="text-2xl md:text-3xl font-light">Artisan Series</h3>
+                        </div>
+                    </div>
+                    <div class="detail-panel glass">
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Materials</p>
+                                    <p class="text-sm font-light text-black/80">European technical fabrics</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Process</p>
+                                    <p class="text-sm font-light text-black/80">Small-batch production</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Finish</p>
+                                    <p class="text-sm font-light text-black/80">Premium dyeing process</p>
+                                </div>
+                            </div>
+                            <button class="w-full pt-6 border-t border-black/10 flex items-center justify-between group transition-smooth hover:translate-x-1">
+                                <span class="text-sm tracking-widest uppercase font-medium">View Details</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card fade-in-on-scroll" style="animation-delay: 0.3s">
+                    <div class="relative h-96 md:h-[500px] rounded-lg overflow-hidden bg-black/5 border border-black/10">
+                        <img src="https://images.unsplash.com/photo-1595587635333-734eaf40c6b7?w=800&q=80" alt="Sustainable Edge" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 transition-smooth hover:opacity-100"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white">
+                            <p class="text-xs tracking-widest uppercase text-white/60 mb-2">Eco Responsibility</p>
+                            <h3 class="text-2xl md:text-3xl font-light">Sustainable Edge</h3>
+                        </div>
+                    </div>
+                    <div class="detail-panel glass">
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Materials</p>
+                                    <p class="text-sm font-light text-black/80">Recycled materials, zero waste</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Process</p>
+                                    <p class="text-sm font-light text-black/80">Carbon-neutral production</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs tracking-widest uppercase text-black/50 mb-2">Finish</p>
+                                    <p class="text-sm font-light text-black/80">Natural dye techniques</p>
+                                </div>
+                            </div>
+                            <button class="w-full pt-6 border-t border-black/10 flex items-center justify-between group transition-smooth hover:translate-x-1">
+                                <span class="text-sm tracking-widest uppercase font-medium">View Details</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="pt-16 border-t border-black/10 fade-in-on-scroll">
+                <p class="text-lg md:text-xl text-black/60 max-w-2xl leading-relaxed">
+                    Every piece in our collection represents a commitment to precision, sustainability, and timeless design. From concept to delivery, we maintain the highest standards of craftsmanship.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Ribbon Section -->
+    <section class="w-full py-16 md:py-20 bg-black border-y border-white/10">
+        <div class="max-w-full">
+            <!-- Label -->
+            <div class="section-px mb-10 md:mb-14">
+                <p class="text-xs tracking-widest uppercase text-white/40">Trusted Partners & Collaborators</p>
+            </div>
+
+            <!-- Marquee -->
+            <div class="overflow-hidden">
+                <div class="flex gap-8 md:gap-12 animate-marquee">
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Acme Studios</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Brand Co</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Design House</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Fabric Labs</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Global Threads</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Innovate Pro</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Makers Guild</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Premium Works</p>
+                    </div>
+                    <!-- Repeat for seamless loop -->
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Acme Studios</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center justify-center px-8 md:px-12 py-6">
+                        <div class="h-px w-8 bg-white/40 mr-6"></div>
+                        <p class="text-sm md:text-base font-light text-white/70 tracking-wide whitespace-nowrap">Brand Co</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="mt-10 md:mt-14 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="w-full relative">
+        <div class="min-h-screen md:min-h-[150vh] bg-white relative">
+            <!-- Fixed Header -->
+            <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-black/10">
+                <div class="section-px py-8 md:py-12 container-max">
+                    <div class="fade-in-on-scroll">
+                        <p class="text-xs tracking-widest uppercase text-black/40 mb-4">Our Process</p>
+                        <h2 class="text-display-md text-black leading-tight">From Vision to Reality</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="section-px py-16 md:py-24 container-max">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-start">
+                    <!-- Left: Step Navigation -->
+                    <div class="lg:pt-12">
+                        <div class="space-y-4 md:space-y-6" id="process-steps">
+                            <!-- Step 1 -->
+                            <button class="step-button active w-full text-left group border border-black/10 rounded-lg p-6 md:p-8 hover:border-black/30" data-step="0">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="text-3xl md:text-4xl font-light text-black/30 group-[.active]:text-white/60">01</span>
+                                    <svg class="w-5 h-5 transition-colors text-black/20 group-[.active]:text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light text-black group-[.active]:text-white">Design</h3>
+                                <div class="step-description text-white/70 text-sm leading-relaxed group-[.active]:text-white/70">
+                                    Collaborative design sessions where vision becomes blueprint. We work with your creative team to define every detail.
+                                </div>
+                            </button>
+
+                            <!-- Step 2 -->
+                            <button class="step-button w-full text-left group border border-black/10 rounded-lg p-6 md:p-8 hover:border-black/30" data-step="1">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="text-3xl md:text-4xl font-light text-black/30 group-[.active]:text-white/60">02</span>
+                                    <svg class="w-5 h-5 transition-colors text-black/20 group-[.active]:text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light text-black group-[.active]:text-white">Production</h3>
+                                <div class="step-description text-white/70 text-sm leading-relaxed group-[.active]:text-white/70">
+                                    State-of-the-art facilities with precision equipment and skilled craftspeople ensuring every piece meets excellence.
+                                </div>
+                            </button>
+
+                            <!-- Step 3 -->
+                            <button class="step-button w-full text-left group border border-black/10 rounded-lg p-6 md:p-8 hover:border-black/30" data-step="2">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="text-3xl md:text-4xl font-light text-black/30 group-[.active]:text-white/60">03</span>
+                                    <svg class="w-5 h-5 transition-colors text-black/20 group-[.active]:text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light text-black group-[.active]:text-white">Quality</h3>
+                                <div class="step-description text-white/70 text-sm leading-relaxed group-[.active]:text-white/70">
+                                    Rigorous testing at every stage. Our commitment to perfection means zero compromises on durability and finish.
+                                </div>
+                            </button>
+
+                            <!-- Step 4 -->
+                            <button class="step-button w-full text-left group border border-black/10 rounded-lg p-6 md:p-8 hover:border-black/30" data-step="3">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="text-3xl md:text-4xl font-light text-black/30 group-[.active]:text-white/60">04</span>
+                                    <svg class="w-5 h-5 transition-colors text-black/20 group-[.active]:text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light text-black group-[.active]:text-white">Delivery</h3>
+                                <div class="step-description text-white/70 text-sm leading-relaxed group-[.active]:text-white/70">
+                                    White-glove logistics and packaging that reflects the premium nature of your collection.
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Progress Indicator -->
+                        <div class="mt-12 md:mt-16">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm text-black/40">Progress</span>
+                                <div class="flex gap-1" id="progress-indicators">
+                                    <div class="h-1 w-8 bg-black rounded-full"></div>
+                                    <div class="h-1 w-4 bg-black/20 rounded-full"></div>
+                                    <div class="h-1 w-4 bg-black/20 rounded-full"></div>
+                                    <div class="h-1 w-4 bg-black/20 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Content Display -->
+                    <div class="lg:pt-12" id="process-content">
+                        <!-- Step 1 Content -->
+                        <div class="process-content-item active">
+                            <div class="mb-8 rounded-xl overflow-hidden h-64 md:h-80 lg:h-96 bg-black/5 border border-black/10">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000&q=80" alt="Design" class="w-full h-full object-cover">
+                            </div>
+                            <p class="text-base md:text-lg text-black/60 leading-relaxed mb-8">
+                                Collaborative design sessions where vision becomes blueprint. We work with your creative team to define every detail.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 md:gap-6">
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Concept Development</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Technical Specifications</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Material Selection</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Quality Standards</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 Content -->
+                        <div class="process-content-item">
+                            <div class="mb-8 rounded-xl overflow-hidden h-64 md:h-80 lg:h-96 bg-black/5 border border-black/10">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1000&q=80" alt="Production" class="w-full h-full object-cover">
+                            </div>
+                            <p class="text-base md:text-lg text-black/60 leading-relaxed mb-8">
+                                State-of-the-art facilities with precision equipment and skilled craftspeople ensuring every piece meets excellence.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 md:gap-6">
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Pattern Cutting</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Fabric Treatment</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Assembly Process</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Quality Control</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 Content -->
+                        <div class="process-content-item">
+                            <div class="mb-8 rounded-xl overflow-hidden h-64 md:h-80 lg:h-96 bg-black/5 border border-black/10">
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80" alt="Quality" class="w-full h-full object-cover">
+                            </div>
+                            <p class="text-base md:text-lg text-black/60 leading-relaxed mb-8">
+                                Rigorous testing at every stage. Our commitment to perfection means zero compromises on durability and finish.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 md:gap-6">
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Inspection Protocol</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Durability Testing</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Finish Verification</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Compliance Check</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 Content -->
+                        <div class="process-content-item">
+                            <div class="mb-8 rounded-xl overflow-hidden h-64 md:h-80 lg:h-96 bg-black/5 border border-black/10">
+                                <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=1000&q=80" alt="Delivery" class="w-full h-full object-cover">
+                            </div>
+                            <p class="text-base md:text-lg text-black/60 leading-relaxed mb-8">
+                                White-glove logistics and packaging that reflects the premium nature of your collection.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 md:gap-6">
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Final Inspection</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Custom Packaging</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">Temperature Control</p>
+                                </div>
+                                <div class="pt-4 border-t border-black/10">
+                                    <p class="text-xs tracking-widest uppercase text-black/40 mb-2">On-Time Delivery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Spacer -->
+            <div class="h-32 md:h-48"></div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="w-full bg-black text-white border-t border-white/10">
+        <div class="section-px py-16 md:py-24 container-max">
+            <!-- Top Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-16 md:mb-24 fade-in-on-scroll">
+                <!-- Brand -->
+                <div>
+                    <h3 class="text-2xl font-light mb-4">Universe</h3>
+                    <p class="text-sm text-white/40 leading-relaxed">
+                        Precision engineered apparel production for brands that demand excellence.
+                    </p>
+                </div>
+
+                <!-- Navigation -->
+                <div>
+                    <p class="text-xs tracking-widest uppercase text-white/40 mb-4">Navigate</p>
+                    <ul class="space-y-3">
+                        <li><a href="#products" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Work</a></li>
+                        <li><a href="#process" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Process</a></li>
+                        <li><a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-300">About</a></li>
+                        <li><a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <p class="text-xs tracking-widest uppercase text-white/40 mb-4">Legal</p>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Privacy</a></li>
+                        <li><a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Terms</a></li>
+                        <li><a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Cookies</a></li>
+                        <li><a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-300">Compliance</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact CTA -->
+                <div>
+                    <p class="text-xs tracking-widest uppercase text-white/40 mb-4">Get in Touch</p>
+                    <a href="mailto:hello@universeproduction.com" class="inline-block px-6 py-2 border border-white/20 rounded hover:border-white/60 text-sm transition-all duration-300">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="h-px bg-gradient-to-r from-white/20 via-white/10 to-white/0 mb-8 md:mb-12"></div>
+
+            <!-- Bottom Section -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 fade-in-on-scroll">
+                <p class="text-xs text-white/40 tracking-wide">
+                    © 2026 Universe Production. All rights reserved.
+                </p>
+
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-2 text-xs text-white/40 hover:text-white transition-colors duration-300">
+                    <span>Back to top</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19l7-7 7 7"></path>
+                    </svg>
+                </button>
+
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:text-white hover:border-white/60 transition-all duration-300">
+                        <span class="text-xs">𝕏</span>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:text-white hover:border-white/60 transition-all duration-300">
+                        <span class="text-xs">📷</span>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:text-white hover:border-white/60 transition-all duration-300">
+                        <span class="text-xs">💼</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== SCROLL ANIMATIONS ====================
+        
+        // Intersection Observer for fade-in-on-scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ==================== PRODUCT CARDS ====================
+        
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const panel = this.querySelector('.detail-panel');
+                const isActive = panel.classList.contains('active');
+                
+                // Close all other panels
+                document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('active'));
+                
+                // Toggle current panel
+                if (!isActive) {
+                    panel.classList.add('active');
+                }
+            });
+        });
+
+        // ==================== PROCESS STEPS ====================
+        
+        let currentStep = 0;
+
+        function updateProcessStep(stepIndex) {
+            currentStep = stepIndex;
+
+            // Update buttons
+            document.querySelectorAll('.step-button').forEach((btn, idx) => {
+                if (idx === stepIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update content
+            document.querySelectorAll('.process-content-item').forEach((item, idx) => {
+                if (idx === stepIndex) {
+                    item.classList.add('active');
+                    item.style.display = 'block';
+                } else {
+                    item.classList.remove('active');
+                    item.style.display = 'none';
+                }
+            });
+
+            // Update progress indicators
+            const indicators = document.querySelectorAll('#progress-indicators > div');
+            indicators.forEach((ind, idx) => {
+                if (idx <= stepIndex) {
+                    ind.classList.remove('bg-black/20');
+                    ind.classList.add('bg-black');
+                    if (idx !== stepIndex) {
+                        ind.style.width = '16px'; // w-4
+                    } else {
+                        ind.style.width = '32px'; // w-8
+                    }
+                } else {
+                    ind.classList.remove('bg-black');
+                    ind.classList.add('bg-black/20');
+                    ind.style.width = '16px';
+                }
+            });
+        }
+
+        document.querySelectorAll('.step-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const stepIndex = parseInt(this.dataset.step);
+                updateProcessStep(stepIndex);
+            });
+        });
+
+        // Initialize
+        updateProcessStep(0);
+
+        // ==================== SMOOTH SCROLL LINKS ====================
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // ==================== PERFORMANCE OPTIMIZATION ====================
+        
+        // Lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                        }
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Reduce animations on mobile
+        const isMobile = window.innerWidth < 768;
+        if (isMobile) {
+            document.querySelectorAll('video').forEach(video => {
+                video.pause();
+            });
+        }
+
+        // Respect prefers-reduced-motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            document.documentElement.style.scrollBehavior = 'auto';
+        }
+
+        // ==================== SCROLL PARALLAX ====================
+        
+        function updateParallax() {
+            const scrollY = window.scrollY;
+            const hero = document.querySelector('.hero-bg');
+            if (hero && !isMobile) {
+                const offset = scrollY * 0.5;
+                hero.style.backgroundPosition = `center ${offset}px`;
+            }
+        }
+
+        window.addEventListener('scroll', updateParallax, { passive: true });
+
+        // ==================== TOUCH OPTIMIZATION ====================
+        
+        document.addEventListener('touchstart', function() {}, { passive: true });
+        document.addEventListener('touchmove', function() {}, { passive: true });
+        document.addEventListener('touchend', function() {}, { passive: true });
+
+        // ==================== PERFORMANCE MONITORING ====================
+        
+        if ('PerformanceObserver' in window) {
+            try {
+                const perfObserver = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (entry.duration > 100) {
+                            console.warn('Long task detected:', entry);
+                        }
+                    }
+                });
+                perfObserver.observe({ entryTypes: ['longtask'] });
+            } catch (e) {
+                // Long task monitoring not supported
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        
+        console.log('Universe Production site loaded successfully');
+        
+        // Show loading indicator briefly
+        window.addEventListener('load', function() {
+            console.log('All assets loaded');
+        });
+
+    </script>
+</body>
+</html>
